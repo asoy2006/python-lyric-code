@@ -1,0 +1,30 @@
+
+import sys
+import time
+
+def print_lyrics():
+    lines = [
+        ("you're so fuckin' special", 0.07),
+        ("I wish i was special", 0.09),  
+        ("But i'm a creep.", 0.05),
+        ("i'm a weirdo", 0.08),
+        ("what the hell am' doing here", 0.08),
+        ("I don't belong here", 0.06),
+        ("OHH OHH", 0.04),
+        ("She", 0.07),
+        (".......", 1.0)
+        
+    ]
+    
+    delays = [3.5, 2.8, 3.8, 4.3, 1.7, 3.7, 2.8, 7.0]
+    
+    for i in range(len(lines)):
+        line, char_delay = lines[i]
+        for char in line:
+            print(char, end='', flush=True)
+            time.sleep(char_delay)
+        print()  # New line after each lyric line
+        time.sleep(delays[i])
+
+# Call the function
+print_lyrics()
